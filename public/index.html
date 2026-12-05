@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal • Student Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="brand-title">🎓 Student Management</h1>
+        <span id="role-badge" class="role-chip">Portal</span>
+        <nav id="main-nav" class="nav-tabs"></nav>
+      </div>
+      <div class="topbar-right">
+        <div class="user-pill">
+          <strong id="nav-user-name">—</strong>
+          <span id="nav-user-sub">—</span>
+        </div>
+        <button type="button" id="logout-btn" class="ghost-light">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TEACHER: Dashboard -->
+      <section id="view-dashboard" class="view">
+        <div class="section-head">
+          <h2>Academic Overview</h2>
+          <span class="muted" id="teacher-dept-label"></span>
+        </div>
+        <div class="cards-grid">
+          <div class="kpi-card"><h3>Active Students</h3><p class="kpi-value" id="t-stat-active">–</p></div>
+          <div class="kpi-card"><h3>Previous Records</h3><p class="kpi-value" id="t-stat-prev">–</p></div>
+          <div class="kpi-card"><h3>Attendance Rate</h3><p class="kpi-value" id="t-stat-att">–</p></div>
+          <div class="kpi-card"><h3>Average GPA</h3><p class="kpi-value" id="t-stat-gpa">–</p></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Top Performers</h3>
+            <div class="table-wrap">
+              <table id="top-performers-table">
+                <thead><tr><th>Name</th><th>Roll No</th><th>Average %</th><th>Grade</th><th>GPA</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Grade Distribution</h3>
+            <div id="grade-dist-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHER: Students -->
+      <section id="view-students" class="view">
+        <div class="section-head">
+          <h2>Manage Students</h2>
+        </div>
+
+        <div class="panel">
+          <h3>Add New Student</h3>
+          <form id="student-form" class="row-form">
+            <div class="field"><label>Full Name *</label><input name="name" placeholder="Student Name" required /></div>
+            <div class="field"><label>Roll No *</label><input name="rollNo" placeholder="R005" required /></div>
+            <div class="field"><label>Grade Level</label><input name="gradeLevel" placeholder="Grade 10" /></div>
+            <div class="field"><label>Section</label><input name="section" value="A" placeholder="A" /></div>
+            <div class="field"><label>Email</label><input name="email" type="email" placeholder="student@school.edu" /></div>
+            <div class="field"><label>Login Password (optional)</label><input name="loginPassword" type="password" placeholder="Create portal login" /></div>
+            <button type="submit" class="primary">Add Student</button>
+          </form>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills">
+            <label><input type="radio" name="status-filter" value="" checked /> All</label>
+            <label><input type="radio" name="status-filter" value="active" /> Active</label>
+            <label><input type="radio" name="status-filter" value="previous" /> Previous</label>
+          </div>
+          <input id="student-search" class="search-input" type="search" placeholder="Search name, roll no, or email..." />
+        </div>
+
+        <div class="table-wrap">
+          <table id="students-table">
+            <thead>
+              <tr><th>Name</th><th>Roll No</th><th>Grade</th><th>Email</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEACHER: Attendance -->
+      <section id="view-attendance" class="view">
+        <div class="section-head">
+          <h2>Daily Attendance</h2>
+        </div>
+        <div class="panel">
+          <div class="toolbar toolbar-compact">
+            <div class="date-controls">
+              <label class="date-label" for="att-date">Date:</label>
+              <input type="date" id="att-date" class="date-input" />
+              <button type="button" id="att-load">Load Date</button>
+            </div>
+            <div class="actions-cell">
+              <button type="button" id="att-all-present">Mark All Present</button>
+              <button type="button" id="att-save" class="primary">Save Attendance</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="att-table">
+            <thead><tr><th>Student Name</th><th>Roll No</th><th>Grade</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEACHER: Marks -->
+      <section id="view-marks" class="view">
+        <div class="section-head">
+          <h2>Exam & Subject Marks</h2>
+        </div>
+        <div class="panel">
+          <h3>Record Mark</h3>
+          <form id="mark-form" class="row-form">
+            <div class="field"><label>Student *</label><select name="studentId" required></select></div>
+            <div class="field"><label>Subject *</label><input name="subject" placeholder="Mathematics" required /></div>
+            <div class="field"><label>Term</label><input name="term" value="Term 1" /></div>
+            <div class="field"><label>Score *</label><input name="score" type="number" step="0.01" min="0" required /></div>
+            <div class="field"><label>Max Score</label><input name="maxScore" type="number" step="0.01" min="1" value="100" /></div>
+            <div class="field"><label>Remarks</label><input name="remarks" placeholder="Optional feedback" /></div>
+            <button type="submit" class="primary">Add Mark</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table id="marks-table">
+            <thead><tr><th>Student</th><th>Subject</th><th>Term</th><th>Score</th><th>Max</th><th>%</th><th>Remarks</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEACHER: Grades -->
+      <section id="view-grades" class="view">
+        <div class="section-head">
+          <h2>Cumulative Grades & Attendance</h2>
+          <button type="button" id="export-grades-csv">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="grades-table">
+            <thead><tr><th>Name</th><th>Roll No</th><th>Status</th><th>Subjects</th><th>Average %</th><th>Grade</th><th>GPA</th><th>Attendance %</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STUDENT: Overview -->
+      <section id="view-student-overview" class="view">
+        <div class="section-head">
+          <h2>My Academic Overview</h2>
+          <span class="muted" id="student-subtitle"></span>
+        </div>
+        <div class="cards-grid">
+          <div class="kpi-card"><h3>Average Score</h3><p class="kpi-value" id="s-stat-avg">–</p></div>
+          <div class="kpi-card"><h3>Letter Grade</h3><p class="kpi-value" id="s-stat-grade">–</p></div>
+          <div class="kpi-card"><h3>Cumulative GPA</h3><p class="kpi-value" id="s-stat-gpa">–</p></div>
+          <div class="kpi-card"><h3>Attendance Rate</h3><p class="kpi-value" id="s-stat-att">–</p></div>
+        </div>
+        <div class="panel">
+          <h3>Subject Performance Breakdown</h3>
+          <div id="student-subject-bars"></div>
+        </div>
+      </section>
+
+      <!-- STUDENT: My Attendance -->
+      <section id="view-student-attendance" class="view">
+        <div class="section-head">
+          <h2>My Attendance History</h2>
+        </div>
+        <div class="cards-grid" style="margin-bottom:18px;">
+          <div class="kpi-card"><h3>Present</h3><p class="kpi-value" id="s-att-present">0</p></div>
+          <div class="kpi-card"><h3>Late</h3><p class="kpi-value" id="s-att-late">0</p></div>
+          <div class="kpi-card"><h3>Absent</h3><p class="kpi-value" id="s-att-absent">0</p></div>
+        </div>
+        <div class="table-wrap">
+          <table id="student-att-table">
+            <thead><tr><th>Date</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STUDENT: My Marks -->
+      <section id="view-student-marks" class="view">
+        <div class="section-head">
+          <h2>My Marks & Transcript</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="student-marks-table">
+            <thead><tr><th>Subject</th><th>Term</th><th>Score</th><th>Max Score</th><th>Percentage</th><th>Remarks</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STUDENT: My Profile -->
+      <section id="view-student-profile" class="view">
+        <div class="section-head">
+          <h2>My Student Profile</h2>
+        </div>
+        <div class="panel" id="student-profile-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div id="edit-student-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Edit Student</h3>
+        <button type="button" id="close-edit-modal" class="sm">✕</button>
+      </div>
+      <form id="edit-student-form" class="stack-form">
+        <input type="hidden" name="id" />
+        <div class="field"><label>Name *</label><input name="name" required /></div>
+        <div class="field-row-2">
+          <div class="field"><label>Roll No *</label><input name="rollNo" required /></div>
+          <div class="field"><label>Status</label>
+            <select name="status">
+              <option value="active">Active</option>
+              <option value="previous">Previous</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field"><label>Grade Level</label><input name="gradeLevel" /></div>
+          <div class="field"><label>Section</label><input name="section" /></div>
+        </div>
+        <div class="field-row-2">
+          <div class="field"><label>Email</label><input name="email" type="email" /></div>
+          <div class="field"><label>Phone</label><input name="phone" /></div>
+        </div>
+        <button type="submit" class="primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

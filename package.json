@@ -1,0 +1,22 @@
+{
+  "name": "student-management-system",
+  "version": "2.0.0",
+  "description": "Full-stack Student Management System with Express, MongoDB (Mongoose), API Key protection, and Student/Teacher login portals.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^10.1.2",
+    "mongoose": "^8.8.4",
+    "morgan": "^1.10.0"
+  }
+}

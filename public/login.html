@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login • Student Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card-single">
+      <div class="login-brand">
+        <div class="login-logo" aria-hidden="true">🎓</div>
+        <h1>Student Management</h1>
+      </div>
+
+      <div class="role-switch" role="tablist" aria-label="Login Role">
+        <button type="button" class="role-btn active" data-role="student">Student Login</button>
+        <button type="button" class="role-btn" data-role="teacher">Teacher Login</button>
+      </div>
+
+      <div class="auth-header">
+        <h2 id="auth-title">Student Sign In</h2>
+        <button type="button" id="toggle-auth-mode" class="link-btn">Create account</button>
+      </div>
+
+      <div id="auth-error" class="alert-inline hidden"></div>
+
+      <form id="auth-form" class="stack-form">
+        <div id="register-only-fields" class="stack-form hidden">
+          <div class="field">
+            <label for="auth-name">Full Name</label>
+            <input id="auth-name" name="name" placeholder="e.g. Jordan Taylor" />
+          </div>
+          <div id="student-reg-fields" class="field-row-2">
+            <div class="field">
+              <label for="auth-roll">Roll No</label>
+              <input id="auth-roll" name="rollNo" placeholder="e.g. R005" />
+            </div>
+            <div class="field">
+              <label for="auth-grade">Grade Level</label>
+              <input id="auth-grade" name="gradeLevel" placeholder="e.g. Grade 10" />
+            </div>
+          </div>
+          <div id="teacher-reg-fields" class="field-row-2 hidden">
+            <div class="field">
+              <label for="auth-dept">Department</label>
+              <input id="auth-dept" name="department" placeholder="e.g. Mathematics" />
+            </div>
+            <div class="field">
+              <label for="auth-invite">Teacher Invite Code</label>
+              <input id="auth-invite" name="inviteCode" placeholder="Enter invite code" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="auth-email">Email Address</label>
+          <input id="auth-email" name="email" type="email" placeholder="you@school.edu" required />
+        </div>
+
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" placeholder="Enter password" required />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="primary">Sign In as Student</button>
+      </form>
+
+    </div>
+  </section>
+
+  <div id="toast-stack" class="toast-stack"></div>
+  <script src="/login.js"></script>
+</body>
+</html>
