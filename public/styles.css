@@ -343,10 +343,13 @@ button.sm {
 
 .demo-actions button {
   width: 100%;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 46px;
   white-space: normal;
   text-align: center;
   line-height: 1.25;
-  padding: 6px 8px;
+  padding: 7px 10px;
 }
 
 /* ---------- App Shell & Sticky Topbar ---------- */

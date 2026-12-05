@@ -89,6 +89,20 @@ document.getElementById('toggle-auth-mode').onclick = () => {
   renderAuthForm();
 };
 
+document.getElementById('fill-demo-student').onclick = () => {
+  state.loginRole = 'student';
+  state.authMode = 'login';
+  renderAuthForm();
+  document.getElementById('auth-email').value = 'alice@school.edu';
+};
+
+document.getElementById('fill-demo-teacher').onclick = () => {
+  state.loginRole = 'teacher';
+  state.authMode = 'login';
+  renderAuthForm();
+  document.getElementById('auth-email').value = 'teacher@school.edu';
+};
+
 document.getElementById('auth-form').onsubmit = async (e) => {
   e.preventDefault();
   const errBox = document.getElementById('auth-error');
